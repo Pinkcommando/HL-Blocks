@@ -129,8 +129,6 @@ instead of shipping a half-built door.
 
 ## Directory structure
 
-## Directory structure
-
 ```
 hl-blocks/                              <- repository root
 ├── .gitignore                          build outputs, run dir, IDE files
