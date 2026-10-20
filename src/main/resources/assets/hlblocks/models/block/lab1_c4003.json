@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "hlblocks:blocks/lab1_c4003"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "variant=duct_wall01": {
+      "model": "hlblocks:duct_wall01"
+    }
+  }
+}

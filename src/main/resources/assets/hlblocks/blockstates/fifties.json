@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "variant=fifties_cch1": {
+      "model": "hlblocks:fifties_cch1"
+    },
+    "variant=fifties_ceil1": {
+      "model": "hlblocks:fifties_ceil1"
+    },
+    "variant=fifties_ceil5": {
+      "model": "hlblocks:fifties_ceil5"
+    }
+  }
+}

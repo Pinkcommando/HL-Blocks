@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "variant=freezerc2": {
+      "model": "hlblocks:freezerc2"
+    },
+    "variant=freezerc3": {
+      "model": "hlblocks:freezerc3"
+    }
+  }
+}
