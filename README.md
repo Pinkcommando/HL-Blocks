@@ -13,7 +13,6 @@ Current version: **1.1**
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Blocks](#blocks)
-- [Texture art status](#texture-art-status)
 - [In-game usage](#in-game-usage)
   - [Blast door (connected textures)](#blast-door-connected-textures)
   - [Crate](#crate)
@@ -105,27 +104,6 @@ Hold the modifier — **Left Shift** by default, rebindable under *Controls*, ca
 advances to the next or previous texture.
 
 The main hand is preferred; the off hand is used if the main hand is not a grouped block.
-
-## Texture art status
-
-The artwork is **original, hand-drawn work** in a similar style to the source material it
-takes its naming scheme from (`crate09`, `blastdoor_*`, `lab1_*` and so on). It is not
-extracted from any released game, so it can live in this repository alongside the code and
-under the same [license](#license).
-
-The set is still **work in progress** and is expected to change:
-
-| Planned change | What it takes |
-|---|---|
-| Blast door grows from 2x2 to 3x3 | nine part PNGs in `texture-source/`, nine entries in `BLASTDOOR_PARTS`; the atlas, the mcmeta `size` and the in-game door size all follow |
-| Some textures redrawn | drop the new PNG in, re-run the generator |
-| More textures added | new PNGs plus entries in `SIMPLE_BLOCKS` or `GROUPS`, and a registration in `HLBlocks.java` |
-| Group contents rearranged | edit the group's list in `BlockGroup.java` and the matching list in `generate_assets.py` |
-
-Because block ids come from `generate_assets.py` and the blast door grid is derived from
-the parts list, most of these changes stay edits to data rather than to code. The generator
-validates the grid (square, and every tile supplied) so a partial update fails loudly
-instead of shipping a half-built door.
 
 ## Directory structure
 
