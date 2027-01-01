@@ -11,6 +11,7 @@ public class PortedMod implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ModBlocks.initialize();
 	}
 
 	public static Identifier id(String path) {
