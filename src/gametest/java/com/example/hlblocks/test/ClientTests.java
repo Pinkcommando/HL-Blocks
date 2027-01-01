@@ -1,5 +1,10 @@
 package com.example.hlblocks.test;
 
+import com.example.hlblocks.CycleVariantPayload;
+import com.example.hlblocks.ModBlocks;
+
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.world.InteractionHand;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
@@ -49,6 +54,17 @@ public class ClientTests implements FabricClientGameTest {
 			context.waitTicks(20);
 			world.getConnection().waitForChunksRender();
 			Checks.check("groups", () -> context.takeScreenshot("groups"));
+
+			// Hotbar slot 0 holds the first freezer variant and is selected.
+			context.runOnClient(client -> ClientPlayNetworking.send(
+					new CycleVariantPayload(InteractionHand.MAIN_HAND, -1, client.player.getInventory().getSelectedSlot())));
+			context.waitTicks(10);
+			Checks.check("cycle_packet", () -> context.runOnClient(client -> {
+				String name = ModBlocks.FREEZER.variantOf(client.player.getMainHandItem()).getSerializedName();
+				if (!name.equals("freezerc3")) {
+					throw new AssertionError("client holds " + name);
+				}
+			}));
 
 			world.getServer().runCommand("gamemode creative @a");
 			context.waitTicks(5);

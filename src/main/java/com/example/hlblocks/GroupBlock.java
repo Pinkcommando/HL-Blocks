@@ -65,6 +65,18 @@ public class GroupBlock extends Block {
 		return variants.getFirst();
 	}
 
+	/** Changes which variant an item of this group stands for, leaving everything else about it alone. */
+	void cycleVariant(ItemStack stack, int offset) {
+		if (property == null) {
+			return;
+		}
+
+		// The offset is reduced first, so that a huge one cannot overflow the sum.
+		int index = variants.indexOf(variantOf(stack)) + Math.floorMod(offset, variants.size());
+		Variant next = variants.get(index % variants.size());
+		stack.update(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY, state -> state.with(property, next));
+	}
+
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 		if (property != null) {

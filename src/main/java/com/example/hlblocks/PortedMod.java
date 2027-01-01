@@ -12,6 +12,7 @@ public class PortedMod implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		ModBlocks.initialize();
+		VariantCycling.initialize();
 	}
 
 	public static Identifier id(String path) {

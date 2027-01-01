@@ -1,11 +1,16 @@
 package com.example.hlblocks.test;
 
 import com.example.hlblocks.CrateBlock;
+import com.example.hlblocks.CycleVariantPayload;
 import com.example.hlblocks.GroupBlock;
 import com.example.hlblocks.ModBlocks;
+import com.example.hlblocks.Variant;
+import com.example.hlblocks.VariantCycling;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -97,6 +102,47 @@ public class ServerTests {
 				helper.assertTrue(helper.getBlockState(pos) == state, "placed " + state + " got " + helper.getBlockState(pos));
 				helper.setBlock(pos, Blocks.AIR);
 			}
+		}
+
+		helper.succeed();
+	}
+
+	@GameTest
+	public void cycleRequests(GameTestHelper helper) {
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+		int slot = player.getInventory().getSelectedSlot();
+		ItemStack stack = ModBlocks.LAB.variantStacks().get(0);
+		stack.setCount(17);
+		stack.set(DataComponents.CUSTOM_NAME, Component.literal("kept"));
+		player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+		player.setItemInHand(InteractionHand.OFF_HAND, ModBlocks.FREEZER.variantStacks().get(0));
+
+		// offset, expected variant index afterwards (each applied to the result of the one before)
+		int[][] requests = {{1, 1}, {-1, 0}, {-1, 3}, {1, 0}, {0, 0}, {Integer.MAX_VALUE, 3}, {Integer.MIN_VALUE, 3}};
+		for (int[] request : requests) {
+			VariantCycling.cycle(player, new CycleVariantPayload(InteractionHand.MAIN_HAND, request[0], slot));
+			ItemStack held = player.getMainHandItem();
+			helper.assertTrue(held == stack && held.getCount() == 17 && held.has(DataComponents.CUSTOM_NAME), "same stack");
+			helper.assertTrue(ModBlocks.LAB.variantOf(held).ordinal() == Variant.LAB1_C4003.ordinal() + request[1],
+					"offset " + request[0] + " gave " + ModBlocks.LAB.variantOf(held));
+		}
+
+		ItemStack before = stack.copy();
+		for (int stale : new int[] {-1, slot + 1, Integer.MAX_VALUE}) {
+			VariantCycling.cycle(player, new CycleVariantPayload(InteractionHand.MAIN_HAND, 1, stale));
+		}
+		VariantCycling.cycle(player, new CycleVariantPayload(InteractionHand.OFF_HAND, 1, slot));
+		helper.assertTrue(ItemStack.matches(before, stack), "stale main hand");
+		helper.assertTrue(ModBlocks.FREEZER.variantOf(player.getOffhandItem()) == Variant.FREEZERC2, "stale off hand");
+		VariantCycling.cycle(player, new CycleVariantPayload(InteractionHand.OFF_HAND, 1, -1));
+		helper.assertTrue(ModBlocks.FREEZER.variantOf(player.getOffhandItem()) == Variant.FREEZERC3, "off hand");
+
+		for (ItemStack other : new ItemStack[] {ModBlocks.DUCT.variantStacks().get(0), new ItemStack(ModBlocks.CRATE09),
+				new ItemStack(Items.STONE), ItemStack.EMPTY}) {
+			ItemStack copy = other.copy();
+			player.setItemInHand(InteractionHand.MAIN_HAND, other);
+			VariantCycling.cycle(player, new CycleVariantPayload(InteractionHand.MAIN_HAND, 1, slot));
+			helper.assertTrue(ItemStack.matches(copy, player.getMainHandItem()), "unchanged " + copy);
 		}
 
 		helper.succeed();
