@@ -1,6 +1,7 @@
 {
   "variants": {
     "": {
+      "fabric:type": "hlblocks:blast_door",
       "model": "hlblocks:block/blastdoor"
     }
   }
