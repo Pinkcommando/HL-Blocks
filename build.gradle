@@ -1,55 +1,68 @@
-buildscript {
-    repositories {
-        maven { url = 'https://files.minecraftforge.net/maven' }
-        jcenter()
-        mavenCentral()
-    }
-    dependencies {
-        classpath 'net.minecraftforge.gradle:ForgeGradle:3.+'
-    }
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
-apply plugin: 'net.minecraftforge.gradle'
-apply plugin: 'eclipse'
+base {
+	archivesName = project.mod_id
+}
 
-version = '1.1'
-group = 'com.example.hlblocks'
-archivesBaseName = 'hl-blocks'
+loom {
+	splitEnvironmentSourceSets()
 
-sourceCompatibility = targetCompatibility = compileJava.sourceCompatibility = compileJava.targetCompatibility = '1.8'
+	// Widened access, only if the mod needs it.
+	def tweaker = file("src/main/resources/${project.mod_id}.classtweaker")
+	if (tweaker.exists()) {
+		accessWidenerPath = tweaker
+	}
 
-minecraft {
-    mappings channel: 'snapshot', version: '20171003-1.12'
+	mods {
+		register(project.mod_id) {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
 
-    runs {
-        client {
-            workingDirectory project.file('run')
-            property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
-            property 'forge.logging.console.level', 'debug'
-        }
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "${project.mod_id}-test"
+		// Pass -PacceptEula=true if you accept https://aka.ms/MinecraftEULA
+		eula = project.hasProperty('acceptEula')
+	}
+}
 
-        server {
-            property 'forge.logging.markers', 'SCAN,REGISTRIES,REGISTRYDUMP'
-            property 'forge.logging.console.level', 'debug'
-        }
-    }
+loom.runs.named('gameTest') {
+	systemProperties.put('fabric-api.gametest.report-file', file('build/junit.xml').path)
 }
 
 dependencies {
-    minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2855'
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def version = project.version
+	inputs.property 'version', version
+	filesMatching('fabric.mod.json') {
+		expand 'version': version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = project.java_version as int
+	options.compilerArgs += ['-Xlint:deprecation', '-Xlint:removal', '-Xmaxerrs', '60']
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.toVersion(project.java_version)
+	targetCompatibility = JavaVersion.toVersion(project.java_version)
 }
 
 jar {
-    manifest {
-        attributes([
-            "Specification-Title": "HL Blocks",
-            "Specification-Vendor": "example",
-            "Specification-Version": "1",
-            "Implementation-Title": project.name,
-            "Implementation-Version": "${version}",
-            "Implementation-Vendor": "example"
-        ])
-    }
+	from(rootDir) {
+		include 'LICENSE*', 'COPYING*', 'NOTICE*', 'CREDITS*'
+	}
 }
-
-jar.finalizedBy('reobfJar')

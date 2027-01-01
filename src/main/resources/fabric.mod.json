@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "hlblocks",
+  "version": "${version}",
+  "name": "HL Blocks",
+  "description": "Adds the HL texture set as decorative building blocks, with a CTM blast door, a stacking crate and shift-scroll texture cycling.",
+  "authors": [
+    "example"
+  ],
+  "license": "LGPL-3.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.example.hlblocks.PortedMod"
+    ],
+    "client": [
+      "com.example.hlblocks.client.PortedModClient"
+    ]
+  },
+  "mixins": [
+    "hlblocks.mixins.json",
+    {
+      "config": "hlblocks.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4.1",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

@@ -1,3 +1,5 @@
+> **Fabric port for Minecraft 26.4.1**, based on https://github.com/NeoRussia/HL-Blocks. The text below describes the original version.
+
 # HL Blocks
 
 Decorative building blocks for **Minecraft 1.12.2 / Forge**, generated from the HL texture

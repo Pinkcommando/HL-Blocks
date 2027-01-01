@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "hlblocks-test",
+  "version": "1.0.0",
+  "name": "Tests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": ["com.example.hlblocks.test.ServerTests"],
+    "fabric-client-gametest": ["com.example.hlblocks.test.ClientTests"]
+  }
+}

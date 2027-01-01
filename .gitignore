@@ -1,36 +1,7 @@
-# --- Gradle -------------------------------------------------------------
 .gradle/
 build/
-out/
-
-# The wrapper jar is committed on purpose. If you ever add a broad "*.jar"
-# rule, keep this negation so ./gradlew does not break for anyone cloning.
-!gradle/wrapper/gradle-wrapper.jar
-
-# --- Dev run directory --------------------------------------------------
-# Contains worlds, options.txt, configs and crash dumps.
 run/
-logs/
-crash-reports/
-hs_err_pid*.log
-
-# --- IDE ----------------------------------------------------------------
+out/
 .idea/
-*.iml
-*.ipr
-*.iws
 .vscode/
-.settings/
-.metadata/
-.classpath
-.project
-*.launch
-
-# --- Forge MDK leftovers ------------------------------------------------
-forge-mdk.zip
-forge*changelog.txt
-
-# --- OS junk ------------------------------------------------------------
-Thumbs.db
-desktop.ini
-.DS_Store
+*.iml
