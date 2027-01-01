@@ -1,0 +1,17 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": {
+      "sprite": "hlblocks:block/crate09_top",
+      "force_translucent": true
+    },
+    "bottom": {
+      "sprite": "hlblocks:block/crate09_top",
+      "force_translucent": true
+    },
+    "side": {
+      "sprite": "hlblocks:block/crate09_bottom",
+      "force_translucent": true
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "bottom=false": {
+      "model": "hlblocks:block/crate09"
+    },
+    "bottom=true": {
+      "model": "hlblocks:block/crate09_bottom"
+    }
+  }
+}

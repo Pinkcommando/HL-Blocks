@@ -22,6 +22,15 @@ public class ClientTests implements FabricClientGameTest {
 			context.waitTicks(20);
 			world.getConnection().waitForChunksRender();
 			Checks.check("plain_blocks", () -> context.takeScreenshot("plain_blocks"));
+
+			world.getServer().runCommand("fill -3 99 2 3 102 5 minecraft:air");
+			world.getServer().runCommand("setblock -1 100 3 hlblocks:crate09");
+			world.getServer().runCommand("setblock 1 100 3 hlblocks:crate09[bottom=true]");
+			world.getServer().runCommand("setblock 1 101 3 hlblocks:crate09");
+			world.getServer().runCommand("item replace entity @a hotbar.3 with hlblocks:crate09");
+			context.waitTicks(20);
+			world.getConnection().waitForChunksRender();
+			Checks.check("crates", () -> context.takeScreenshot("crates"));
 		}
 		Checks.finish();
 	}
