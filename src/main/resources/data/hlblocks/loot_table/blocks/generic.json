@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:copy_state",
+            "block": "hlblocks:generic",
+            "properties": [
+              "variant"
+            ]
+          },
+          "name": "hlblocks:generic"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "hlblocks:blocks/generic"
+}

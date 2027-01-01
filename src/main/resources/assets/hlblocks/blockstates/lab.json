@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "variant=lab1_c4003": { "model": "hlblocks:block/lab1_c4003" },
+    "variant=lab1_dr4d": { "model": "hlblocks:block/lab1_dr4d" },
+    "variant=lab1_floor4": { "model": "hlblocks:block/lab1_floor4" },
+    "variant=lab1_flr4c": { "model": "hlblocks:block/lab1_flr4c" }
+  }
+}

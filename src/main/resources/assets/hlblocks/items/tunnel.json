@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:block_state",
+    "block_state_property": "variant",
+    "cases": [
+      { "when": "tnnl_flr4b", "model": { "type": "minecraft:model", "model": "hlblocks:block/tnnl_flr4b" } },
+      { "when": "tnnl_flr6", "model": { "type": "minecraft:model", "model": "hlblocks:block/tnnl_flr6" } },
+      { "when": "tnnl_flr6b", "model": { "type": "minecraft:model", "model": "hlblocks:block/tnnl_flr6b" } },
+      { "when": "tnnl_plt1a", "model": { "type": "minecraft:model", "model": "hlblocks:block/tnnl_plt1a" } }
+    ],
+    "fallback": { "type": "minecraft:model", "model": "hlblocks:block/tnnl_flr4b" }
+  }
+}

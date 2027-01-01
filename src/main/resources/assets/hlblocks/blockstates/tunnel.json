@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "variant=tnnl_flr4b": { "model": "hlblocks:block/tnnl_flr4b" },
+    "variant=tnnl_flr6": { "model": "hlblocks:block/tnnl_flr6" },
+    "variant=tnnl_flr6b": { "model": "hlblocks:block/tnnl_flr6b" },
+    "variant=tnnl_plt1a": { "model": "hlblocks:block/tnnl_plt1a" }
+  }
+}

@@ -2,6 +2,13 @@
   "values": [
     "hlblocks:ca1x_con2",
     "hlblocks:drkmtlt_flr01",
-    "hlblocks:blastdoor"
+    "hlblocks:blastdoor",
+    "hlblocks:freezer",
+    "hlblocks:fifties",
+    "hlblocks:crete",
+    "hlblocks:duct",
+    "hlblocks:lab",
+    "hlblocks:tunnel",
+    "hlblocks:generic"
   ]
 }

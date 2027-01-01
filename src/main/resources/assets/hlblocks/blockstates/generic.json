@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "variant=generic015t": { "model": "hlblocks:block/generic015t" },
+    "variant=generic015v": { "model": "hlblocks:block/generic015v" },
+    "variant=generic80": { "model": "hlblocks:block/generic80" }
+  }
+}

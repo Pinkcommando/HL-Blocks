@@ -1,11 +1,20 @@
 package com.example.hlblocks.test;
 
 import com.example.hlblocks.CrateBlock;
+import com.example.hlblocks.GroupBlock;
 import com.example.hlblocks.ModBlocks;
 
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -31,6 +40,35 @@ public class ServerTests {
 			helper.assertTrue(saved.toString().contains("lit_total_time:300"), "burn time: " + saved);
 			helper.succeed();
 		});
+	}
+
+	@GameTest
+	public void groupsKeepTheirVariant(GameTestHelper helper) {
+		BlockPos pos = new BlockPos(1, 1, 1);
+		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+
+		for (GroupBlock block : new GroupBlock[] {ModBlocks.FREEZER, ModBlocks.FIFTIES, ModBlocks.CRETE,
+				ModBlocks.DUCT, ModBlocks.LAB, ModBlocks.TUNNEL, ModBlocks.GENERIC}) {
+			for (BlockState state : block.getStateDefinition().getPossibleStates()) {
+				helper.setBlock(pos, state);
+				ItemStack picked = state.getCloneItemStack(helper.getLevel(), helper.absolutePos(pos), false);
+				var drops = Block.getDrops(state, helper.getLevel(), helper.absolutePos(pos), null, null,
+						new ItemStack(Items.WOODEN_PICKAXE));
+				helper.assertTrue(drops.size() == 1 && ItemStack.isSameItemSameComponents(drops.get(0), picked),
+						"drop equals pick: " + state);
+
+				helper.setBlock(pos, Blocks.AIR);
+				helper.setBlock(pos.below(), Blocks.STONE);
+				player.setItemInHand(InteractionHand.MAIN_HAND, picked.copy());
+				BlockPos floor = helper.absolutePos(pos.below());
+				picked.copy().useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
+						new BlockHitResult(Vec3.atCenterOf(floor).add(0, 0.5, 0), Direction.UP, floor, false)));
+				helper.assertTrue(helper.getBlockState(pos) == state, "placed " + state + " got " + helper.getBlockState(pos));
+				helper.setBlock(pos, Blocks.AIR);
+			}
+		}
+
+		helper.succeed();
 	}
 
 	@GameTest

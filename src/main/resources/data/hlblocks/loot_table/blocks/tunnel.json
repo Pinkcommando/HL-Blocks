@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:copy_state",
+            "block": "hlblocks:tunnel",
+            "properties": [
+              "variant"
+            ]
+          },
+          "name": "hlblocks:tunnel"
+        }
+      ],
+      "rolls": 1
+    }
+  ],
+  "random_sequence": "hlblocks:blocks/tunnel"
+}

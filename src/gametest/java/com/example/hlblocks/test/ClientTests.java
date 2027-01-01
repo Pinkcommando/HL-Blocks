@@ -31,6 +31,24 @@ public class ClientTests implements FabricClientGameTest {
 			context.waitTicks(20);
 			world.getConnection().waitForChunksRender();
 			Checks.check("crates", () -> context.takeScreenshot("crates"));
+
+			world.getServer().runCommand("fill -3 99 2 3 102 5 minecraft:air");
+			String[] groups = {"freezer[variant=freezerc2]", "freezer[variant=freezerc3]",
+					"fifties[variant=fifties_ceil1]", "crete[variant=crete3_flr04]", "duct",
+					"lab[variant=lab1_dr4d]", "tunnel[variant=tnnl_plt1a]", "generic[variant=generic80]"};
+			for (int i = 0; i < groups.length; i++) {
+				world.getServer().runCommand("setblock " + (i % 4 * 2 - 3) + " " + (99 + i / 4 * 2) + " 4 hlblocks:" + groups[i]);
+			}
+			String[] items = {"freezer", "freezer[block_state={variant:'freezerc3'}]",
+					"fifties[block_state={variant:'fifties_ceil5'}]", "crete", "duct",
+					"lab[block_state={variant:'lab1_flr4c'}]", "tunnel", "generic[block_state={variant:'generic015v'}]",
+					"lab[block_state={variant:'lab1_dr4d'}]"};
+			for (int i = 0; i < items.length; i++) {
+				world.getServer().runCommand("item replace entity @a hotbar." + i + " with hlblocks:" + items[i]);
+			}
+			context.waitTicks(20);
+			world.getConnection().waitForChunksRender();
+			Checks.check("groups", () -> context.takeScreenshot("groups"));
 		}
 		Checks.finish();
 	}

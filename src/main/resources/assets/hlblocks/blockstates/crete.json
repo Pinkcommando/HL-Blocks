@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "variant=crete2_wall01": { "model": "hlblocks:block/crete2_wall01" },
+    "variant=crete3_ceil01": { "model": "hlblocks:block/crete3_ceil01" },
+    "variant=crete3_flr04": { "model": "hlblocks:block/crete3_flr04" }
+  }
+}
