@@ -7,6 +7,8 @@ import com.example.hlblocks.ModBlocks;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
@@ -22,6 +24,35 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
 
 public class ServerTests {
+	@GameTest
+	public void creativeTabAndStats(GameTestHelper helper) {
+		CreativeModeTabs.tryRebuildTabContents(helper.getLevel().enabledFeatures(), false,
+				helper.getLevel().registryAccess());
+		var listed = BuiltInRegistries.CREATIVE_MODE_TAB.getValueOrThrow(CreativeModeTabs.BUILDING_BLOCKS)
+				.getDisplayItems().stream()
+				.filter(s -> BuiltInRegistries.ITEM.getKey(s.getItem()).getNamespace().equals("hlblocks"))
+				.map(s -> s.getHoverName().getString()).toList();
+		helper.assertTrue(listed.size() == 24, "entries: " + listed);
+		System.out.println("HL tab: " + listed);
+
+		for (Block block : BuiltInRegistries.BLOCK) {
+			if (!BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals("hlblocks")) {
+				continue;
+			}
+			boolean metal = block == ModBlocks.DRKMTLT_FLR01 || block == ModBlocks.BLASTDOOR || block == ModBlocks.DUCT;
+			BlockState state = block.defaultBlockState();
+			helper.assertTrue(state.getDestroySpeed(helper.getLevel(), BlockPos.ZERO) == (metal ? 4.0F : 2.0F), "hardness " + block);
+			helper.assertTrue(block.getExplosionResistance() == (metal ? 7.2F : 3.6F), "resistance " + block);
+			helper.assertTrue(state.requiresCorrectToolForDrops() == (block != ModBlocks.CRATE09), "tool " + block);
+			helper.assertTrue(new ItemStack(Items.WOODEN_PICKAXE).isCorrectToolForDrops(state) == (block != ModBlocks.CRATE09),
+					"pickaxe " + block);
+		}
+
+		helper.assertTrue(helper.getLevel().getServer().getRecipeManager().getRecipes().stream()
+				.noneMatch(r -> r.id().identifier().getNamespace().equals("hlblocks")), "no recipes");
+		helper.succeed();
+	}
+
 	@GameTest
 	public void crateStacks(GameTestHelper helper) {
 		BlockPos lower = new BlockPos(1, 1, 1);

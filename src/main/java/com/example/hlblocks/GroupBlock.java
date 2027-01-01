@@ -42,6 +42,15 @@ public class GroupBlock extends Block {
 		return new BlockItemStateProperties(Map.of(VARIANT, variant.getSerializedName()));
 	}
 
+	/** One item stack for each variant, in cycling order. */
+	public List<ItemStack> variantStacks() {
+		return variants.stream().map(variant -> {
+			ItemStack stack = new ItemStack(this);
+			stack.set(DataComponents.BLOCK_STATE, itemState(variant));
+			return stack;
+		}).toList();
+	}
+
 	/** The variant an item of this group stands for; the first one if the item names none of them. */
 	public Variant variantOf(ItemStack stack) {
 		String name = stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY)

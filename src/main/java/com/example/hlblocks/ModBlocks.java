@@ -4,11 +4,13 @@ import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.sounds.BlockSoundSets;
@@ -20,10 +22,10 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 public final class ModBlocks {
 	public static final Block CA1X_CON2 = register("ca1x_con2", Block::new, rock());
 	public static final Block DRKMTLT_FLR01 = register("drkmtlt_flr01", Block::new, metal());
-	public static final Block BLASTDOOR = register("blastdoor", Block::new, metal());
 	// Fuel for as long as a wooden block; 1.12.2 burned anything made of wood for 300 ticks.
 	public static final Block CRATE09 = register("crate09", CrateBlock::new, wood(),
 			new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS));
+	public static final Block BLASTDOOR = register("blastdoor", Block::new, metal());
 
 	// The variants of each group are listed in their cycling order; the first one is the default.
 	public static final GroupBlock FREEZER = registerGroup("freezer", rock(),
@@ -44,8 +46,15 @@ public final class ModBlocks {
 	private ModBlocks() {
 	}
 
-	/** Registers the blocks and items by loading this class. */
+	/** Registers the blocks and items by loading this class, and lists them in the creative inventory. */
 	public static void initialize() {
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(output -> {
+			List.of(CA1X_CON2, DRKMTLT_FLR01, CRATE09, BLASTDOOR).forEach(output::accept);
+
+			for (GroupBlock group : List.of(FREEZER, FIFTIES, CRETE, DUCT, LAB, TUNNEL, GENERIC)) {
+				group.variantStacks().forEach(output::accept);
+			}
+		});
 	}
 
 	// The explosion resistances are the values the 1.12.2 blocks ended up with: setResistance stored

@@ -49,6 +49,15 @@ public class ClientTests implements FabricClientGameTest {
 			context.waitTicks(20);
 			world.getConnection().waitForChunksRender();
 			Checks.check("groups", () -> context.takeScreenshot("groups"));
+
+			world.getServer().runCommand("gamemode creative @a");
+			context.waitTicks(5);
+			context.getInput().pressKey(options -> options.keyInventory);
+			context.waitTicks(10);
+			context.getInput().scroll(-1000);
+			context.waitTicks(10);
+			Checks.check("creative_tab", () -> context.takeScreenshot("creative_tab"));
+			context.getInput().pressKey(options -> options.keyInventory);
 		}
 		Checks.finish();
 	}
